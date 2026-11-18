@@ -1,0 +1,71 @@
+Repair exercise | 18 November 2026
+Initial condition: in a disposable test instance, the packaged executable was moved aside while its installed package record remained.
+Environment: Ubuntu 24.04 LTS, amd64, local copy of the signed Noble archive.
+
+$ python3 manager.py check
+System             Ubuntu 24.04 LTS
+Package record     install ok installed 42+ds-3build1
+Ngspice binary     packaged executable is missing
+APT candidate      42+ds-3build1
+Repair needed      Package record and executable disagree.
+APT package changes ngspice
+Status             ACTION NEEDED
+Next step          python3 manager.py install ngspice
+[exit 1]
+
+$ python3 manager.py install ngspice
+System             Ubuntu 24.04 LTS
+Package record     install ok installed 42+ds-3build1
+Ngspice binary     packaged executable is missing
+APT candidate      42+ds-3build1
+Repair needed      Package record and executable disagree.
+APT package changes ngspice
+Status             ACTION NEEDED
+Running /usr/bin/apt-get --no-remove --no-install-recommends --assume-yes --reinstall install ngspice=42+ds-3build1
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 1 reinstalled, 0 to remove and 0 not upgraded.
+Need to get 0 B/4411 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 file:/srv/noble-mirror noble/universe amd64 ngspice amd64 42+ds-3build1 [4411 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7373 files and directories currently installed.)
+Preparing to unpack .../ngspice_42+ds-3build1_amd64.deb ...
+Unpacking ngspice (42+ds-3build1) over (42+ds-3build1) ...
+Setting up ngspice (42+ds-3build1) ...
+
+Checking the installed package and its executable again.
+Package record     install ok installed 42+ds-3build1
+Ngspice binary     42
+APT candidate      42+ds-3build1
+APT package changes none
+Status             READY
+[exit 0]
+
+$ python3 manager.py verify
+System             Ubuntu 24.04 LTS
+PASS   v(out) = 5.000 V   expected 5.000 V ± 0.001 V
+[exit 0]
+
